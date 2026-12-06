@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trébol — Carrito de Compras</title>
+  
+  <!-- Tailwind CSS y configuración compartida -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  
+  <!-- Fuentes e Íconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+  <!-- CSS separado en su carpeta -->
+  <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body id="inicio" data-sede="trebol" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-light-surface-container border-b border-light-outline">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="tlhombrecarrito.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="8.5" r="4.5" fill="#4EA77D"></circle>
+          <circle cx="9" cy="15.5" r="4.5" fill="#4EA77D"></circle>
+          <circle cx="19" cy="15.5" r="4.5" fill="#4EA77D"></circle>
+          <path d="M14 15V24" stroke="#2F7A57" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trébol</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="tlhombrecarrito.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Inicio</a>
+        <a href="tlhombrecarrito.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Mujer</a>
+        <a href="tlhombrecarrito.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Hombre</a>
+        <a href="tlhombrecarrito.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Novedades</a>
+        <a href="#contacto" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="tlhombrecarrito.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ver favoritos" title="Volver al catálogo" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">favorite</span>
+        </a>
+        <a href="iniciodesesion.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mi cuenta" title="Iniciar sesión" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">person</span>
+        </a>
+        <a href="carrito.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Carrito activo" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-emerald bg-light-surface-container text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">0</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="carrito" class="max-w-6xl mx-auto w-full px-gutter-md md:px-gutter-xl py-section">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-badge-bg text-on-badge-bg border border-emerald font-label text-label-sm">
+          <span data-design-text-token="label-sm">Sede Trébol · Pedido en curso</span>
+        </span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Productos en el Carrito</h1>
+      </div>
+      <a href="tlhombrecarrito.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+        <span class="material-symbols-outlined text-body-lg">arrow_back</span>
+        <span>Seguir comprando</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+      <!-- Lista dinámica de productos -->
+      <section id="cart-list" class="lg:col-span-2 flex flex-col gap-gutter-md" aria-label="Artículos seleccionados">
+        <!-- Renderizado dinámico desde js/carrito.js -->
+      </section>
+
+      <!-- Resumen -->
+      <aside class="bg-light-surface-container border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Resumen de Compra</h2>
+        <div class="flex flex-col gap-gutter-sm border-b border-light-outline pb-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Prendas</span>
+            <span id="items-total-qty" class="font-label text-label-lg text-light-on-surface tabular-nums">0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="subtotal-val" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Envío nacional</span>
+            <span class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Gratis</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total</span>
+          <span id="total-val" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$0</span>
+        </div>
+        <button id="checkout-btn" onclick="realizarCompra()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg">Realizar Compra</span>
+        </button>
+        <button type="button" onclick="vaciarCarrito()" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-xs rounded border border-light-outline bg-light-surface text-light-on-surface-variant hover:text-error hover:border-error font-label text-label-sm transition-colors">
+          Vaciar carrito
+        </button>
+      </aside>
+    </div>
+
+    <!-- Mensaje de confirmación de pedido -->
+    <div id="order-feedback" role="status" aria-live="polite" class="hidden mt-gutter-lg p-gutter-md rounded-md bg-badge-bg border border-emerald text-on-badge-bg font-label text-label-lg items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-primary">check_circle</span>
+        <span id="order-feedback-text">¡Pedido confirmado con éxito!</span>
+      </div>
+      <a href="tlhombrecarrito.html" class="underline text-light-primary text-label-sm">Volver al catálogo</a>
+    </div>
+  </main>
+
+  <footer id="contacto" class="bg-light-surface-container border-t border-light-outline">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trébol</span>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Calle 1b #52b-29, Bogotá D.C.</p>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">contacto@trebolmoda.co</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Soporte</h4>
+        <a href="#contacto" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Contáctanos</a>
+        <a href="tlhombrecarrito.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Guía de tallas</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Tienda</h4>
+        <a href="tlhombrecarrito.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sección Hombre</a>
+        <a href="tlhombrecarrito.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sección Mujer</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Compañía</h4>
+        <a href="#contacto" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sobre nosotros</a>
+        <a href="iniciodesesion.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Registro</a>
+      </div>
+    </div>
+    <div class="border-t border-light-outline py-gutter-md text-center">
+      <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">© 2026 Trébol Moda. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- JS separado en su carpeta -->
+  <script src="js/carrito.js"></script>
+</body>
+</html>

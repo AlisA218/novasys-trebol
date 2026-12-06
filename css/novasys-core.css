@@ -1,0 +1,104 @@
+/* ==========================================================================
+   NovaSys Core — Design Tokens, Tipografías y Badges Multi-Sede
+   ========================================================================== */
+
+:root {
+  /* Tipografía */
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Contexto 1: NovaSys Core — Panel Administrativo */
+  --bg-workspace: #F3F4F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F9FAFB;
+  --border-subtle: #E5E7EB;
+
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+
+  --accent-admin: #374151;
+  --accent-admin-contrast: #FFFFFF;
+
+  /* Estados Operativos y Notificaciones */
+  --color-success: #4EA77D;
+  --color-success-bg: #E6F4ED;
+  --color-warning: #D97706;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+
+  /* Identidades de Sede */
+  --trebol-bg: #E6F4ED;
+  --trebol-accent: #4EA77D;
+  --trebol-text: #18221D;
+
+  --white-bg: #0A0A0A;
+  --white-text: #FFFFFF;
+  --white-border: #0A0A0A;
+
+  /* Escala de espaciado, radios y layout */
+  --sidebar-width: 280px;
+  --topbar-height: 68px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-drawer: 0 10px 30px rgba(15, 23, 42, 0.16);
+}
+
+/* Contexto 2: Sede Trébol (IdSede = 1) */
+[data-sede="trebol"] {
+  --bg-workspace: #F9FBF9;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #D8E8DF;
+  --text-primary: #18221D;
+  --text-secondary: #4B6356;
+  --accent-admin: #4EA77D;
+  --accent-admin-contrast: #18221D;
+}
+
+/* Contexto 3: Sede WHITE* (IdSede = 2) */
+[data-sede="white"] {
+  --bg-workspace: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --border-subtle: #E5E5E5;
+  --text-primary: #0A0A0A;
+  --text-secondary: #525252;
+  --accent-admin: #0A0A0A;
+  --accent-admin-contrast: #FFFFFF;
+}
+
+/* ==========================================================================
+   Badges Identificadores por Sede
+   ========================================================================== */
+.badge-sede {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge-trebol {
+  background-color: var(--trebol-bg);
+  color: var(--trebol-text);
+  border: 1px solid var(--trebol-accent);
+}
+
+.badge-white {
+  background-color: var(--white-bg);
+  color: var(--white-text);
+  border: 1px solid var(--white-border);
+}
+
+.badge-consolidado {
+  background-color: var(--bg-workspace);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}

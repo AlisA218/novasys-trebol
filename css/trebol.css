@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Tienda Trébol (IdSede = 1) — Estilos Base e Identidad Visual
+   ========================================================================== */
+
+:root {
+  --trebol-surface: #FFFFFF;
+  --trebol-canvas: #F9FBF9;
+  --trebol-mint: #E6F4ED;
+  --trebol-accent: #4EA77D;
+  --trebol-accent-dark: #3B8A65;
+  --trebol-ink: #18221D;
+  --trebol-muted: #4B6356;
+  --trebol-border: #D8E8DF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--trebol-canvas);
+  color: var(--trebol-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.trebol-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.trebol-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--trebol-accent);
+  box-shadow: 0 10px 24px -10px rgba(24, 34, 29, 0.14);
+}
+
+.size-chip {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.size-chip.is-selected {
+  background-color: var(--trebol-ink);
+  color: #FFFFFF;
+  border-color: var(--trebol-ink);
+}
+
+.category-chip.is-active {
+  background-color: var(--trebol-accent);
+  color: var(--trebol-ink);
+  border-color: var(--trebol-accent);
+  font-weight: 600;
+}
+
+.trebol-toast {
+  animation: toastSlideUp 0.24s ease-out;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

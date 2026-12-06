@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaSys M01–M02 — Usuarios y Roles RBAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/usuarioroles.css">
+  <link rel="stylesheet" href="/css/iniciosession.css">
+</head>
+<body data-sede="core">
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menú principal NovaSys">
+      <div class="sidebar-brand">
+        <a href="administrativo.html" class="brand-mark">
+          <span class="brand-title">NovaSys</span>
+          <span class="brand-subtitle">Gestión Multi-Sede</span>
+        </a>
+        <button id="sidebar-close" class="sidebar-close-btn" type="button" aria-label="Cerrar menú lateral">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Módulos del sistema">
+        <div>
+          <p class="nav-section-label">Resumen General</p>
+          <ul class="nav-module-list">
+            <li class="nav-module-item">
+              <a href="administrativo.html" class="nav-module-trigger">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                  <span>Inicio · Tablero Multi-Sede</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="nav-section-label">Seguridad y Acceso</p>
+          <ul class="nav-module-list">
+            <li class="nav-module-item">
+              <button type="button" class="nav-module-trigger" aria-expanded="false">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span>M01 · Usuarios</span>
+                </span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <ul class="nav-submenu">
+                <li><a href="#alta" class="nav-sublink">Gestión de Cuentas (RF01)</a></li>
+                <li><a href="#directorio" class="nav-sublink">Control de Estado (RF02)</a></li>
+                <li><a href="#" data-open-auth-modal class="nav-sublink">Modal Inicio Sesión (M01)</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-module-item is-active is-expanded">
+              <button type="button" class="nav-module-trigger" aria-expanded="true">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                  <span>M02 · Roles y Permisos</span>
+                </span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <ul class="nav-submenu">
+                <li><a href="#alta" class="nav-sublink is-current">Alta y Roles (RF04)</a></li>
+                <li><a href="#permisos" class="nav-sublink">Matriz RBAC (RF05)</a></li>
+                <li><a href="#directorio" class="nav-sublink">Control Acceso (RF06)</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="nav-section-label">Abastecimiento</p>
+          <ul class="nav-module-list">
+            <li class="nav-module-item">
+              <button type="button" class="nav-module-trigger" aria-expanded="false">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
+                  <span>M07 · Proveedores</span>
+                </span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <ul class="nav-submenu">
+                <li><a href="proveedores.html#nueva-orden" class="nav-sublink">Nueva Orden (RF28)</a></li>
+                <li><a href="proveedores.html#ordenes" class="nav-sublink">Recepción Mercancía (RF29)</a></li>
+                <li><a href="proveedores.html#directorio" class="nav-sublink">Directorio Proveedores (RF27)</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="nav-section-label">Canales E-Commerce</p>
+          <ul class="nav-module-list">
+            <li class="nav-module-item">
+              <a href="tre_tienda.html" class="nav-module-trigger">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                  <span>Tienda Trébol (Online)</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>NovaSys Core v2.5</span>
+        <span>Multi-Sede</span>
+      </div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle-btn" type="button" aria-label="Abrir menú lateral" aria-controls="sidebar" aria-expanded="false">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12h18M3 6h18M3 18h18"></path>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 class="page-title">Gestión de Usuarios y Roles (RBAC)</h1>
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+              <span>NovaSys</span>
+              <span>/</span>
+              <span>M01–M02 · Seguridad</span>
+              <span>/</span>
+              <span>Usuarios y Permisos</span>
+            </nav>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sede-switcher">
+            <span class="sede-label">Sede activa:</span>
+            <span class="badge-sede badge-consolidado">Consolidado</span>
+          </div>
+          <div class="user-profile">
+            <button type="button" data-open-auth-modal class="user-avatar" data-admin-avatar aria-label="Cambiar usuario">CM</button>
+            <div class="user-meta" data-open-auth-modal style="cursor:pointer;">
+              <span class="user-name" data-admin-name>Carlos Mendoza</span>
+              <span class="user-role" data-admin-role>Administrador</span>
+            </div>
+            <button type="button" data-logout-btn class="logout-btn" aria-label="Cerrar sesión">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="content-grid">
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Usuarios Activos</span>
+              <span class="badge-sede badge-consolidado">Consolidado</span>
+            </div>
+            <p class="kpi-value">8</p>
+            <p class="kpi-meta">4 en Trébol · 4 en WHITE*</p>
+          </article>
+
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Administradores</span>
+              <span class="badge-sede badge-white">RBAC Full</span>
+            </div>
+            <p class="kpi-value">2</p>
+            <p class="kpi-meta">Acceso total · M01, M02 y M07</p>
+          </article>
+
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Vendedores / Caja</span>
+              <span class="badge-sede badge-trebol">Operativo</span>
+            </div>
+            <p class="kpi-value">6</p>
+            <p class="kpi-meta">Operación en sede y tienda</p>
+          </article>
+
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Bloqueados</span>
+              <span class="status-pill status-blocked">Seguridad</span>
+            </div>
+            <p class="kpi-value">1</p>
+            <p class="kpi-meta">Cuentas suspendidas</p>
+          </article>
+
+          <section id="alta" class="panel-card col-span-8" aria-label="Crear o editar usuario">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Alta de Usuario y Rol (RF04)</h2>
+              <span class="badge-sede badge-consolidado">RBAC</span>
+            </div>
+            <div class="user-form-grid">
+              <div class="form-field">
+                <label for="usr-nombre" class="form-label">Nombre completo</label>
+                <input id="usr-nombre" type="text" class="form-control" value="Laura Ríos">
+              </div>
+              <div class="form-field">
+                <label for="usr-correo" class="form-label">Correo institucional</label>
+                <input id="usr-correo" type="email" class="form-control" value="laura.rios@trebol.co">
+              </div>
+              <div class="form-field">
+                <label for="usr-rol" class="form-label">Rol del sistema</label>
+                <select id="usr-rol" class="form-control">
+                  <option value="Vendedor" selected>Vendedor / Cajero</option>
+                  <option value="Administrador">Administrador</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="usr-sede" class="form-label">Sede asignada</label>
+                <select id="usr-sede" class="form-control">
+                  <option value="1" selected>Trébol (IdSede = 1)</option>
+                  <option value="2">WHITE* (IdSede = 2)</option>
+                  <option value="all">Consolidado (Todas)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="usr-clave" class="form-label">Contraseña temporal</label>
+                <input id="usr-clave" type="password" class="form-control" value="••••••••">
+              </div>
+              <div class="form-field">
+                <button id="btn-guardar-usuario" type="button" class="btn-admin">Guardar usuario</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="permisos" class="panel-card col-span-4" aria-label="Matriz de permisos RBAC">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Permisos RBAC (RF05)</h2>
+              <span class="badge-sede badge-white">Roles</span>
+            </div>
+            <div class="rbac-list">
+              <div class="rbac-row">
+                <span class="rbac-module">M01 · Autenticación y Cuentas</span>
+                <span class="status-pill status-active">Todos</span>
+              </div>
+              <div class="rbac-row">
+                <span class="rbac-module">M02 · Roles y Permisos RBAC</span>
+                <span class="badge-sede badge-white">Solo Admin</span>
+              </div>
+              <div class="rbac-row">
+                <span class="rbac-module">M07 · Proveedores y Compras</span>
+                <span class="badge-sede badge-white">Solo Admin</span>
+              </div>
+              <div class="rbac-row">
+                <span class="rbac-module">Tienda Trébol (E-Commerce)</span>
+                <span class="status-pill status-active">Habilitado</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="directorio" class="panel-card col-span-12" aria-label="Directorio de usuarios">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Directorio de Usuarios y Control de Acceso (RF06 – RF07)</h2>
+              <span class="badge-sede badge-consolidado">9 cuentas</span>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Sede</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="usuarios-tbody">
+                  <tr>
+                    <td>
+                      <span class="user-row-name">Carlos Mendoza</span>
+                      <span class="user-row-email">carlos.mendoza@novasys.co</span>
+                    </td>
+                    <td>Administrador</td>
+                    <td><span class="badge-sede badge-consolidado">Consolidado</span></td>
+                    <td><span class="status-pill status-active">Activo</span></td>
+                    <td><span>Principal</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="user-row-name">Laura Ríos</span>
+                      <span class="user-row-email">laura.rios@trebol.co</span>
+                    </td>
+                    <td>Vendedor</td>
+                    <td><span class="badge-sede badge-trebol">Trébol</span></td>
+                    <td><span class="status-pill status-active">Activo</span></td>
+                    <td><button type="button" class="btn-block">Bloquear</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="user-row-name">Sofía Arango</span>
+                      <span class="user-row-email">sofia.arango@white.co</span>
+                    </td>
+                    <td>Vendedor</td>
+                    <td><span class="badge-sede badge-white">WHITE*</span></td>
+                    <td><span class="status-pill status-blocked">Bloqueado</span></td>
+                    <td><button type="button" class="btn-activate">Reactivar</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Global de Inicio de Sesión NovaSys M01 -->
+  <div id="auth-modal" class="auth-modal-backdrop" data-sede="core" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <section class="auth-card">
+      <header class="auth-brand">
+        <div class="auth-header-top">
+          <h2 id="auth-modal-title" class="auth-title">NovaSys</h2>
+          <button type="button" class="auth-close-btn" data-close-auth-modal aria-label="Cerrar ventana de inicio de sesión">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="auth-subtitle">Plataforma POS, inventario y gestión multi-sede</p>
+        <div class="auth-sedes">
+          <span class="badge-sede badge-trebol">Trébol · IdSede 1</span>
+          <span class="badge-sede badge-white">WHITE* · IdSede 2</span>
+        </div>
+      </header>
+
+      <div id="auth-active-session" hidden></div>
+
+      <form id="auth-form" class="auth-form">
+        <div class="form-field">
+          <label for="auth-usuario" class="form-label">Correo o usuario</label>
+          <input id="auth-usuario" name="usuario" type="text" class="form-control" value="carlos.mendoza@novasys.co" required>
+        </div>
+
+        <div class="form-field">
+          <label for="auth-password" class="form-label">Contraseña</label>
+          <input id="auth-password" name="password" type="password" class="form-control" placeholder="NovaSys123" required>
+        </div>
+
+        <div class="form-field">
+          <label for="auth-sede" class="form-label">Sede de operación</label>
+          <select id="auth-sede" name="sede" class="form-control">
+            <option value="core" selected>Consolidado Administrativo (RBAC Admin)</option>
+            <option value="trebol">Sede Trébol (IdSede = 1)</option>
+            <option value="white">Sede WHITE* (IdSede = 2)</option>
+          </select>
+        </div>
+
+        <div class="auth-row">
+          <label class="auth-check">
+            <input type="checkbox" name="recordar" checked>
+            <span>Recordar equipo</span>
+          </label>
+          <button type="button" id="toggle-register-mode" class="auth-link">Crear cuenta cliente</button>
+        </div>
+
+        <div id="auth-flash" class="auth-flash" role="alert" hidden></div>
+
+        <button type="submit" id="auth-submit-btn" class="btn-auth-submit">Ingresar a NovaSys</button>
+      </form>
+
+      <footer class="auth-footer">
+        <span>Control RBAC activo</span>
+        <span>v2.5 Multi-Sede</span>
+      </footer>
+    </section>
+  </div>
+
+  <script src="/js/usuarioroles.js"></script>
+  <script src="/js/iniciosession.js"></script>
+</body>
+</html>
