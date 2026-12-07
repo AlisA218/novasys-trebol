@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trébol — Carrito de Compras</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tre_carrito.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tre_carrito.css">
+  <link rel="stylesheet" href="css/iniciosession.css">
+</head>
+<body data-sede="trebol" class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-light-surface-container border-b border-light-outline">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="index.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="8.5" r="4.5" fill="#4EA77D"></circle>
+          <circle cx="9" cy="15.5" r="4.5" fill="#4EA77D"></circle>
+          <circle cx="19" cy="15.5" r="4.5" fill="#4EA77D"></circle>
+          <path d="M14 15V24" stroke="#2F7A57" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trébol</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="flex items-center gap-gutter-lg">
+        <a href="index.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Inicio</a>
+        <a href="tre_mujer.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Mujer</a>
+        <a href="tre_hombre.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Hombre</a>
+        <a href="index.html#actualizaciones" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Novedades</a>
+        <a href="#contacto" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="favorites-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ver favoritos" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">favorite</span>
+        </button>
+        <button data-open-auth-modal data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mi cuenta / Iniciar sesión" class="relative inline-flex items-center justify-center h-10 px-3 gap-1.5 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">person</span>
+          <span data-auth-user-label class="hidden sm:inline font-label text-label-sm">Ingresar</span>
+        </button>
+        <button onclick="window.location.href='tre_carrito.html'" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Carrito activo" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-emerald bg-light-surface-container text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">0</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="carrito" class="max-w-6xl mx-auto w-full px-gutter-xl py-section">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-badge-bg text-on-badge-bg border border-emerald font-label text-label-sm">
+          <span data-design-text-token="label-sm">Sede Trébol · Pedido en curso</span>
+        </span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Productos en el Carrito</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="index.html#tendencia" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded border border-light-outline bg-light-surface-container font-label text-label-sm text-light-on-surface hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-base">arrow_back</span>
+          <span>Seguir comprando</span>
+        </a>
+        <button id="btn-clear-cart" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded border border-light-outline bg-light-surface-container font-label text-label-sm text-error hover:border-error">
+          <span>Vaciar carrito</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Estado vacío -->
+    <div id="cart-empty-state" class="hidden bg-light-surface-container border border-light-outline rounded-md p-10 text-center flex flex-col items-center gap-gutter-md">
+      <span class="material-symbols-outlined text-4xl text-light-primary">shopping_bag</span>
+      <h2 class="font-headline text-headline-md text-light-on-surface">Tu carrito está vacío</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Explora nuestras colecciones de Mujer y Hombre para agregar tus prendas favoritas.</p>
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md mt-2">
+        <a href="tre_mujer.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">Ver Ropa Mujer</a>
+        <a href="tre_hombre.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg hover:border-emerald">Ver Ropa Hombre</a>
+      </div>
+    </div>
+
+    <!-- Confirmación de pedido realizado -->
+    <div id="order-success-box" class="hidden bg-badge-bg border border-emerald rounded-md p-8 mb-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-2 text-light-primary">
+        <span class="material-symbols-outlined">check_circle</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface">¡Pedido confirmado en Sede Trébol!</h2>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface">
+        Comprobante <strong id="order-success-code">FAC-2042</strong> registrado por <strong id="order-success-total">$0</strong> y sincronizado con el tablero operativo de <strong>NovaSys Core</strong>.
+      </p>
+      <div class="flex flex-wrap gap-gutter-md mt-2">
+        <a href="index.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-sm">Volver a la tienda</a>
+        <a href="administrativo.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container text-light-on-surface font-label text-label-sm hover:border-emerald">Ver venta en Panel NovaSys</a>
+      </div>
+    </div>
+
+    <!-- Carrito activo + Resumen -->
+    <div id="cart-filled-layout" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+      <!-- Lista dinámica de productos -->
+      <section id="cart-items-list" class="lg:col-span-2 flex flex-col gap-gutter-md" aria-label="Artículos seleccionados">
+      </section>
+
+      <!-- Resumen -->
+      <aside class="bg-light-surface-container border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Resumen de Compra</h2>
+
+        <!-- Cupón promocional -->
+        <div class="flex flex-col gap-1.5 pb-gutter-md border-b border-light-outline">
+          <label for="promo-code-input" class="font-label text-label-sm text-light-on-surface-variant">Código promocional (TREBOL10 o VERDE15)</label>
+          <div class="flex gap-2">
+            <input id="promo-code-input" type="text" placeholder="TREBOL10" class="flex-1 h-9 px-3 rounded border border-light-outline bg-light-surface text-body-md uppercase">
+            <button id="btn-apply-promo" type="button" class="px-3 h-9 rounded border border-emerald bg-badge-bg text-on-badge-bg font-label text-label-sm hover:opacity-90">Aplicar</button>
+          </div>
+          <p id="promo-feedback" class="text-xs text-light-on-surface-variant"></p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm border-b border-light-outline pb-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="subtotal-val" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$0</span>
+          </div>
+          <div id="discount-row" class="hidden flex items-center justify-between">
+            <span class="font-body text-body-md text-light-primary">Descuento cupón</span>
+            <span id="discount-val" class="font-label text-label-lg text-light-primary tabular-nums">-$0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Envío nacional</span>
+            <span id="shipping-val" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Gratis</span>
+          </div>
+          <p id="shipping-progress-text" class="font-label text-label-sm text-light-on-surface-variant"></p>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total</span>
+          <span id="total-val" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$0</span>
+        </div>
+
+        <form id="trebol-checkout-form" class="flex flex-col gap-gutter-sm pt-2 border-t border-light-outline">
+          <div>
+            <label for="chk-nombre" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Nombre completo</label>
+            <input id="chk-nombre" type="text" required placeholder="Ej. Sofía González" class="w-full h-9 px-3 rounded border border-light-outline bg-light-surface text-body-md">
+          </div>
+          <div>
+            <label for="chk-ciudad" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Ciudad de entrega</label>
+            <input id="chk-ciudad" type="text" required value="Bogotá D.C." class="w-full h-9 px-3 rounded border border-light-outline bg-light-surface text-body-md">
+          </div>
+          <div>
+            <label for="chk-pago" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Medio de pago</label>
+            <select id="chk-pago" class="w-full h-9 px-3 rounded border border-light-outline bg-light-surface text-body-md">
+              <option value="Nequi">Nequi</option>
+              <option value="Bancolombia">Bancolombia</option>
+              <option value="Tarjeta Crédito/Débito">Tarjeta Crédito / Débito</option>
+              <option value="Contraentrega Efectivo">Contraentrega Efectivo</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+            <span data-design-text-token="label-lg">Realizar Compra</span>
+          </button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="contacto" class="bg-light-surface-container border-t border-light-outline">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-section grid grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trébol</span>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Calle 1b #52b-29, Bogotá D.C.</p>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">contacto@trebolmoda.co</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Soporte</h4>
+        <a href="#contacto" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Contáctanos</a>
+        <a href="index.html#categorias" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Guía de tallas</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Tienda</h4>
+        <a href="tre_hombre.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sección Hombre</a>
+        <a href="tre_mujer.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sección Mujer</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Compañía</h4>
+        <a href="index.html#actualizaciones" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sobre nosotros</a>
+        <button type="button" data-open-auth-modal class="text-left font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Acceso Staff / Registro</button>
+      </div>
+    </div>
+    <div class="border-t border-light-outline py-gutter-md text-center">
+      <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">© 2025 Trébol Moda. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Global de Inicio de Sesión NovaSys M01 -->
+  <div id="auth-modal" class="auth-modal-backdrop" data-sede="trebol" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <section class="auth-card">
+      <header class="auth-brand">
+        <div class="auth-header-top">
+          <h2 id="auth-modal-title" class="auth-title">NovaSys · Acceso</h2>
+          <button type="button" class="auth-close-btn" data-close-auth-modal aria-label="Cerrar ventana de inicio de sesión">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="auth-subtitle">Inicia sesión como cliente Trébol o personal administrativo</p>
+        <div class="auth-sedes">
+          <span class="badge-sede badge-trebol">Trébol · IdSede 1</span>
+          <span class="badge-sede badge-white">WHITE* · IdSede 2</span>
+        </div>
+      </header>
+
+      <div id="auth-active-session" hidden></div>
+
+      <form id="auth-form" class="auth-form">
+        <div class="form-field">
+          <label for="auth-usuario" class="form-label">Correo o usuario</label>
+          <input id="auth-usuario" name="usuario" type="text" class="form-control" placeholder="cliente@trebolmoda.co o carlos.mendoza@novasys.co" required>
+        </div>
+
+        <div class="form-field">
+          <label for="auth-password" class="form-label">Contraseña</label>
+          <input id="auth-password" name="password" type="password" class="form-control" placeholder="••••••••••••" required>
+        </div>
+
+        <div class="form-field">
+          <label for="auth-sede" class="form-label">Contexto / Sede de ingreso</label>
+          <select id="auth-sede" name="sede" class="form-control">
+            <option value="trebol" selected>Tienda Trébol (Cliente / Sede 1)</option>
+            <option value="core">Panel Administrativo (RBAC Admin)</option>
+            <option value="white">Sede WHITE* (IdSede = 2)</option>
+          </select>
+        </div>
+
+        <div class="auth-row">
+          <label class="auth-check">
+            <input type="checkbox" name="recordar" checked>
+            <span>Recordar sesión</span>
+          </label>
+          <button type="button" id="toggle-register-mode" class="auth-link">Crear cuenta cliente</button>
+        </div>
+
+        <div id="auth-flash" class="auth-flash" role="alert" hidden></div>
+
+        <button type="submit" id="auth-submit-btn" class="btn-auth-submit">Ingresar</button>
+      </form>
+
+      <footer class="auth-footer">
+        <span>Control RBAC activo</span>
+        <span>v2.5 Multi-Sede</span>
+      </footer>
+    </section>
+  </div>
+
+  <div id="trebol-toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+  <script src="js/trebol-carrito.js"></script>
+  <script src="js/iniciosession.js"></script>
+</body>
+</html>

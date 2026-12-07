@@ -1,0 +1,375 @@
+/* ==========================================================================
+   NovaSys Core — Design Tokens, Tipografías y Badges Multi-Sede
+   ========================================================================== */
+
+:root {
+  /* Tipografía */
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Contexto 1: NovaSys Core — Panel Administrativo */
+  --bg-workspace: #F3F4F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F9FAFB;
+  --border-subtle: #E5E7EB;
+
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+
+  --accent-admin: #374151;
+  --accent-admin-contrast: #FFFFFF;
+
+  /* Estados Operativos y Notificaciones */
+  --color-success: #4EA77D;
+  --color-success-bg: #E6F4ED;
+  --color-warning: #D97706;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+
+  /* Identidades de Sede */
+  --trebol-bg: #E6F4ED;
+  --trebol-accent: #4EA77D;
+  --trebol-text: #18221D;
+
+  --white-bg: #0A0A0A;
+  --white-text: #FFFFFF;
+  --white-border: #0A0A0A;
+
+  /* Escala de espaciado, radios y sombras */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-modal: 0 20px 45px rgba(15, 23, 42, 0.22);
+}
+
+/* Contexto 2: Sede Trébol (IdSede = 1) */
+[data-sede="trebol"] {
+  --bg-workspace: #F9FBF9;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #D8E8DF;
+  --text-primary: #18221D;
+  --text-secondary: #4B6356;
+  --accent-admin: #4EA77D;
+  --accent-admin-contrast: #18221D;
+}
+
+/* Contexto 3: Sede WHITE* (IdSede = 2) */
+[data-sede="white"] {
+  --bg-workspace: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --border-subtle: #E5E5E5;
+  --text-primary: #0A0A0A;
+  --text-secondary: #525252;
+  --accent-admin: #0A0A0A;
+  --accent-admin-contrast: #FFFFFF;
+}
+
+/* ==========================================================================
+   Badges Identificadores por Sede
+   ========================================================================== */
+.badge-sede {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge-trebol {
+  background-color: var(--trebol-bg);
+  color: var(--trebol-text);
+  border: 1px solid var(--trebol-accent);
+}
+
+.badge-white {
+  background-color: var(--white-bg);
+  color: var(--white-text);
+  border: 1px solid var(--white-border);
+}
+
+/* ==========================================================================
+   NovaSys M01 — Estructura Modal y Control de Acceso
+   ========================================================================== */
+body.modal-open {
+  overflow: hidden;
+}
+
+.demo-trigger-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-workspace);
+  font-family: var(--font-body);
+}
+
+.btn-demo-open {
+  width: auto;
+  padding: 0 20px;
+}
+
+/* Overlay del Modal */
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  overflow-y: auto;
+}
+
+.auth-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.auth-modal-backdrop *,
+.auth-modal-backdrop *::before,
+.auth-modal-backdrop *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tarjeta del Modal */
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.auth-modal-backdrop.is-open .auth-card {
+  transform: translateY(0) scale(1);
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.auth-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.auth-close-btn:hover {
+  background-color: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.auth-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.auth-sedes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-control {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+.form-control:focus {
+  outline: 2px solid var(--accent-admin);
+  outline-offset: 1px;
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.auth-link {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.btn-auth-submit {
+  width: 100%;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-admin);
+  background-color: var(--accent-admin);
+  color: var(--accent-admin-contrast);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-auth-submit:hover {
+  opacity: 0.92;
+}
+
+.auth-flash {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-success);
+  background-color: var(--color-success-bg);
+  color: #166534;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.auth-flash.auth-flash-error {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+  color: #7F1D1D;
+}
+
+#auth-active-session {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-workspace);
+  font-size: 0.8125rem;
+}
+
+#auth-active-session[hidden] {
+  display: none;
+}
+
+#auth-active-session span {
+  color: var(--text-secondary);
+}
+
+#auth-active-session .auth-dashboard-link {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-admin);
+  color: var(--accent-admin-contrast);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#auth-active-session .auth-dashboard-link:hover {
+  opacity: 0.9;
+}
+
+#auth-active-session button {
+  align-self: flex-start;
+  margin-top: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px 20px;
+  }
+}
